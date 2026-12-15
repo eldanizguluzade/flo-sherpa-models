@@ -64,7 +64,7 @@ jobs:
           curl --fail --silent --show-error \
             --request PATCH \
             --header "PRIVATE-TOKEN: ${GITLAB_TOKEN}" \
-            --data-urlencode 'allowed_to_force_push=true' \
+            --data-urlencode 'allow_force_push=true' \
             "${project_api}/protected_branches/main" \
             | jq -e '{name, allow_force_push} | select(.allow_force_push == true)'
 
